@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Daily Routine Planner Online</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(120deg,#2980b9,#6dd5fa,#ffffff);
+margin:0;
+}
+
+header{
+background:#2c3e50;
+color:white;
+text-align:center;
+padding:15px;
+font-size:22px;
+}
+
+.container{
+width:90%;
+max-width:600px;
+margin:auto;
+margin-top:30px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.input-box{
+display:flex;
+gap:10px;
+margin-bottom:15px;
+}
+
+input,select{
+padding:8px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+#task{
+flex:1;
+}
+
+button{
+background:#3498db;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+ul{
+list-style:none;
+padding:0;
+}
+
+li{
+background:#ecf0f1;
+padding:10px;
+margin-bottom:8px;
+border-radius:5px;
+display:flex;
+justify-content:space-between;
+}
+
+.done{
+text-decoration:line-through;
+color:gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+Daily Routine Planner Online
+</header>
+
+<div class="container">
+
+<div class="input-box">
+
+<input type="time" id="time">
+
+<select id="category">
+<option>Morning</option>
+<option>Afternoon</option>
+<option>Evening</option>
+<option>Night</option>
+</select>
+
+<input type="text" id="task" placeholder="Enter routine">
+
+<button onclick="addTask()">Add</button>
+
+</div>
+
+<ul id="list"></ul>
+
+</div>
+
+<script>
+
+function addTask(){
+
+let time=document.getElementById("time").value;
+let category=document.getElementById("category").value;
+let task=document.getElementById("task").value;
+
+if(task===""){
+alert("Enter task");
+return;
+}
+
+let li=document.createElement("li");
+
+li.innerHTML=`
+<span>${time} | ${category} | ${task}</span>
+<div>
+<button onclick="doneTask(this)">Done</button>
+<button onclick="deleteTask(this)">Delete</button>
+</div>
+`;
+
+document.getElementById("list").appendChild(li);
+
+document.getElementById("task").value="";
+document.getElementById("time").value="";
+}
+
+function doneTask(btn){
+btn.parentElement.parentElement.classList.toggle("done");
+}
+
+function deleteTask(btn){
+btn.parentElement.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>
